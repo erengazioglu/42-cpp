@@ -10,3 +10,11 @@
 - cpp07: _waiting eval_
 - cpp08: _waiting eval_
 - cpp09: _pending_
+
+## CPP-09
+
+### EX00
+
+- [ ] open and read file `data.csv` in `main.cpp`
+- [ ] parse file in `BitcoinExchange::parse`
+- [ ] 

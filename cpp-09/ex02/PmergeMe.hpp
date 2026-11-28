@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/28 13:59:23 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:57:41 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@
 #define RST "\033[0m"
 
 // change the container type
-#include <vector>
+#include <list>
 
-class PmergeMe : public std::vector<int> {
+class PmergeMe : public std::list<int> {
 	public:
 		PmergeMe();
 		PmergeMe(const PmergeMe&);
