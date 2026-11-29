@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:56:35 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 01:50:32 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 19:26:35 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,10 @@ t_row BitcoinExchange::closest_row(const t_row& date) {
 void BitcoinExchange::parse(std::istream& s) {
 	std::string line;
 	t_row row;
+	std::getline(s, line);
+	if (line != "date,exchange_rate") {
+		throw std::exception(); // replace with member exception 'HeaderParseError'
+	}
 	while (std::getline(s, line)) {
 		std::istringstream iss(line);
 		char sep[3];
@@ -51,17 +55,13 @@ void BitcoinExchange::parse(std::istream& s) {
 			|| sep[0] != '-' || sep[1] != '-'
 			|| sep[2] != ','
 		) {
-			std::cout << RED
+			std::cerr << RED << "malformed db line: "
 			<< line << '\n' << RST;
 		}
 		this->push_back(row);
 		// std::cout << line << '\n';
 	}
 	sort(begin(), end());
-	t_row test = {2022, 3, 28, 4.5};
-	std::cout << *(std::upper_bound(
-		begin(), end(), test
-	) - 1);
 }
 
 std::ostream& operator<<(std::ostream& os, const t_row& row) {
