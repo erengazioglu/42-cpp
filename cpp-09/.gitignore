@@ -3,6 +3,6 @@
 *.csv
 
 # EXECUTABLES
-ex00/bitcoin
+ex00/btc
 ex01/rpn
 ex02/pmergeme

@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:56:53 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 00:30:39 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 01:50:21 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,14 @@ typedef struct s_row {
 class BitcoinExchange : public std::vector<t_row> {
 	public:
 		void parse(std::istream&);
+		t_row closest_row(const t_row&);
 		BitcoinExchange();
 		BitcoinExchange(const BitcoinExchange&);
 		~BitcoinExchange();
 		BitcoinExchange& operator=(const BitcoinExchange&);
 };
 
+std::ostream& operator<<(std::ostream&, const t_row&);
 bool operator<(const t_row&, const t_row&);
 // bool operator>(t_date, t_date);
 // bool operator>=(t_date, t_date);

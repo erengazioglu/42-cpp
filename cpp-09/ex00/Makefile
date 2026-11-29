@@ -6,12 +6,12 @@
 #    By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/28 13:55:39 by egaziogl          #+#    #+#              #
-#    Updated: 2026/11/28 13:56:08 by egaziogl         ###   ########.fr        #
+#    Updated: 2026/11/29 01:51:10 by egaziogl         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC		= c++ -Wall -Wextra -Werror -std=c++98 -g
-NAME 	= bitcoin
+NAME 	= btc
 SRC		= \
 	main.cpp \
 	BitcoinExchange.cpp

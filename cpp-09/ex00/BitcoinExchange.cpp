@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:56:35 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 00:44:35 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 01:50:32 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,13 @@ BitcoinExchange::~BitcoinExchange() {
 BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange& src) {
 	std::vector<t_row>::operator=(src);
 	return *this;
+}
+
+t_row BitcoinExchange::closest_row(const t_row& date) {
+	BitcoinExchange::iterator it = std::upper_bound(
+		begin(), end(), date
+	) - 1;
+	return	*it;
 }
 
 void BitcoinExchange::parse(std::istream& s) {
@@ -51,7 +58,18 @@ void BitcoinExchange::parse(std::istream& s) {
 		// std::cout << line << '\n';
 	}
 	sort(begin(), end());
-	std::cout << (*this)[1200].value;
+	t_row test = {2022, 3, 28, 4.5};
+	std::cout << *(std::upper_bound(
+		begin(), end(), test
+	) - 1);
+}
+
+std::ostream& operator<<(std::ostream& os, const t_row& row) {
+	os << row.year << '/'
+		<< row.month << '/'
+		<< row.day << ": "
+		<< row.value << '\n';
+	return os;
 }
 
 bool operator<(const t_row& a, const t_row& b) {
@@ -63,3 +81,4 @@ bool operator<(const t_row& a, const t_row& b) {
 	}
 	return (a.year < b.year);
 }
+
