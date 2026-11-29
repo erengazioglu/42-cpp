@@ -6,12 +6,12 @@
 #    By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/28 13:56:16 by egaziogl          #+#    #+#              #
-#    Updated: 2026/11/28 13:56:31 by egaziogl         ###   ########.fr        #
+#    Updated: 2026/11/29 22:31:35 by egaziogl         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC		= c++ -Wall -Wextra -Werror -std=c++98 -g
-NAME 	= rpn
+NAME 	= RPN
 SRC		= \
 	main.cpp \
 	RPN.cpp

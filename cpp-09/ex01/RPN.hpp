@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:58:54 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/28 13:59:05 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 23:10:48 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,16 @@
 #define CYN "\033[36m"
 #define RST "\033[0m"
 
-// change the container type
-#include <vector>
+#include <queue>
+#include <sstream>
+#include <iostream>
 
-class RPN : public std::vector<int> {
+typedef struct s_operation {
+	int		val;
+	char	op;
+}	t_operation;
+
+class RPN : public std::queue<int> {
 	public:
 		RPN();
 		RPN(const RPN&);
