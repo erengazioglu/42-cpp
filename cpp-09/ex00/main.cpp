@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:56 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 22:26:51 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 22:40:14 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void display_result(const BitcoinExchange& bce, const std::string& line) {
 int main(int argc, char** argv) {
 	if (argc != 2) {
 		std::cerr << RED 
-			<< "Usage: ./bitcoin <input-file>\n" << RST;
+			<< "Usage: ./btc <input-file>\n" << RST;
 		return 1;
 	}
 	std::fstream fs("data.csv");

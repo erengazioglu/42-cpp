@@ -1,8 +1,9 @@
 *test.cpp
 *.out
 *.csv
+*.txt
 
 # EXECUTABLES
 ex00/btc
-ex01/rpn
+ex01/RPN
 ex02/pmergeme
