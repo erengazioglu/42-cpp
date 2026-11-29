@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:56:53 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 01:50:21 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 22:24:58 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@
 
 #include <vector>
 #include <algorithm>
-#include <ctime>
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <iomanip>
 
 typedef struct s_row {
 	int year;
@@ -37,7 +37,7 @@ typedef struct s_row {
 class BitcoinExchange : public std::vector<t_row> {
 	public:
 		void parse(std::istream&);
-		t_row closest_row(const t_row&);
+		t_row closest_row(const t_row&) const;
 		BitcoinExchange();
 		BitcoinExchange(const BitcoinExchange&);
 		~BitcoinExchange();

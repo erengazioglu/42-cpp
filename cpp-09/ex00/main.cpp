@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:56 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 19:56:02 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 22:26:51 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,20 @@ void display_result(const BitcoinExchange& bce, const std::string& line) {
 		display_error("invalid input", line);
 		return ;
 	}
-	if (input.value < 0 || input.value > 1000) {
+	if (input.value < 0 || input.value >= 1000) {
 		display_error("value must be between 0-1000", line);
 		return ;
 	}
-	std::cout << line << '\n';
+	t_row	row = bce.closest_row(input);
+	std::cout << std::setfill('0') << std::setprecision(3) << std::fixed
+		<< input.year << '-' 
+		<< std::setw(2) << input.month << '-'
+		<< std::setw(2) << input.day
+		<< std::setfill(' ') << ": "
+		<< std::setw(8) << input.value
+		<< " * " << std::setw(12) << row.value
+		<< " = " << std::setw(16) << row.value * input.value
+		<< '\n';
 }
 
 int main(int argc, char** argv) {
@@ -76,6 +85,7 @@ int main(int argc, char** argv) {
 		std::cerr << RED
 		<< "Error: Malformed header in file \"" << argv[1]
 		<< "\".\n" << RST;
+		return 1;
 	}
 	while (std::getline(fs, line)) {
 		display_result(bce, line);

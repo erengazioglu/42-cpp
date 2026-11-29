@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:56:35 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 19:26:35 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:09:09 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange& src) {
 	return *this;
 }
 
-t_row BitcoinExchange::closest_row(const t_row& date) {
-	BitcoinExchange::iterator it = std::upper_bound(
+t_row BitcoinExchange::closest_row(const t_row& date) const {
+	BitcoinExchange::const_iterator it = std::upper_bound(
 		begin(), end(), date
 	) - 1;
 	return	*it;
