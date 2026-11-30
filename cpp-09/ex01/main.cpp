@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:00:11 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/30 01:47:37 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/11/30 02:00:52 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int main(int argc, char** argv) {
 				acc /= op.val;
 				break;
 			default:
-				return err("Invalid operator " + op.op);
+				return err("Invalid operator");
 		}
 		queue.pop();
 	}
