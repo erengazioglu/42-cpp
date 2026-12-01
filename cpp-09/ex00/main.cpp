@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:56 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 22:40:14 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:53:31 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,37 +20,41 @@ void display_error(const std::string& err, const std::string& line) {
 }
 
 void display_result(const BitcoinExchange& bce, const std::string& line) {
-	(void) bce;
 	std::istringstream iss(line);
 	char	sep[3];
-	t_row	input;
-	iss	>> input.year	>> sep[0]
-		>> input.month	>> sep[1]
-		>> input.day	>> sep[2]
-		>> input.value;
+	t_date	date;
+	double	value;
+	iss	>> date.year	>> sep[0]
+		>> date.month	>> sep[1]
+		>> date.day	>> sep[2]
+		>> value;
 	if (!iss
-		|| input.year <= 1000
-		|| input.month <= 0 || input.month > 12
-		|| input.day <= 0 || input.day > 31
+		|| date.year <= 1000
+		|| date.month <= 0 || date.month > 12
+		|| date.day <= 0 || date.day > 31
 		|| sep[0] != '-' || sep[1] != '-'
 		|| sep[2] != '|'
 	) {
 		display_error("invalid input", line);
 		return ;
 	}
-	if (input.value < 0 || input.value >= 1000) {
+	if (value < 0 || value >= 1000) {
 		display_error("value must be between 0-1000", line);
 		return ;
 	}
-	t_row	row = bce.closest_row(input);
+	BitcoinExchange::const_iterator	row = bce.closest(date);
+	if (row == bce.end()) {
+		display_error("no data available for this date", line);
+		return ;
+	}
 	std::cout << std::setfill('0') << std::setprecision(3) << std::fixed
-		<< input.year << '-' 
-		<< std::setw(2) << input.month << '-'
-		<< std::setw(2) << input.day
+		<< date.year << '-' 
+		<< std::setw(2) << date.month << '-'
+		<< std::setw(2) << date.day
 		<< std::setfill(' ') << ": "
-		<< std::setw(8) << input.value
-		<< " * " << std::setw(12) << row.value
-		<< " = " << std::setw(16) << row.value * input.value
+		<< std::setw(8) << value
+		<< " * " << std::setw(12) << row->second
+		<< " = " << std::setw(16) << row->second * value
 		<< '\n';
 }
 

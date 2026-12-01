@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:56:53 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 22:24:58 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:11:31 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,33 +20,32 @@
 #define CYN "\033[36m"
 #define RST "\033[0m"
 
-#include <vector>
+#include <map>
 #include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <sstream>
 #include <iomanip>
 
-typedef struct s_row {
+typedef struct s_date {
 	int year;
 	int month;
 	int day;
-	float value;
-}	t_row;
+}	t_date;
 
-class BitcoinExchange : public std::vector<t_row> {
+class BitcoinExchange : public std::map<t_date, double> {
 	public:
 		void parse(std::istream&);
-		t_row closest_row(const t_row&) const;
+		const_iterator closest(const t_date&) const;
 		BitcoinExchange();
 		BitcoinExchange(const BitcoinExchange&);
 		~BitcoinExchange();
 		BitcoinExchange& operator=(const BitcoinExchange&);
 };
 
-std::ostream& operator<<(std::ostream&, const t_row&);
-bool operator<(const t_row&, const t_row&);
+std::ostream& operator<<(std::ostream&, const t_date&);
+bool operator<(const t_date&, const t_date&);
+bool operator==(const t_date&, const t_date&);
 // bool operator>(t_date, t_date);
 // bool operator>=(t_date, t_date);
 // bool operator<=(t_date, t_date);
-// bool operator==(t_date, t_date);
