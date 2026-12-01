@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/28 22:57:41 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:47:58 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,32 @@
 #define RST "\033[0m"
 
 // change the container type
-#include <list>
+#include <vector>
+#include <deque>
+#include <sstream>
+#include <iostream>
+#include <exception>
 
-class PmergeMe : public std::list<int> {
+class PmergeMe {
 	public:
 		PmergeMe();
+		PmergeMe(int argc, char** argv);
 		PmergeMe(const PmergeMe&);
 		~PmergeMe();
 		PmergeMe& operator=(const PmergeMe&);
+		void sortVector();
+		void sortDeque();
+		class BadIntegerException : public std::exception {
+			const char* what() const throw();
+		};
+		class BadInputException : public std::exception {
+			const char* what() const throw();
+		};
+		class EmptyInputException : public std::exception {
+			const char* what() const throw();
+		};
+		std::string			_raw;		// make private later
+	private:
+		std::vector<int>	_vector;	// remove later
+		std::deque<int>		_deque;		// remove later
 };
