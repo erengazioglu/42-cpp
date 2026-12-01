@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:58:54 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/29 23:10:48 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:46:04 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,19 +20,26 @@
 #define CYN "\033[36m"
 #define RST "\033[0m"
 
-#include <queue>
+#include <stack>
+#include <list>
 #include <sstream>
 #include <iostream>
+#include <exception>
 
-typedef struct s_operation {
-	int		val;
-	char	op;
-}	t_operation;
-
-class RPN : public std::queue<int> {
+class RPN : public std::stack<int, std::list<int> > {
 	public:
 		RPN();
 		RPN(const RPN&);
 		~RPN();
 		RPN& operator=(const RPN&);
+		void perform(char);
+		class OperandException : public std::exception {
+			const char* what() const throw();
+		};
+		class ZeroDivisionException : public std::exception {
+			const char* what() const throw();
+		};
+		class InvalidOperatorException : public std::exception {
+			const char* what() const throw();
+		};
 };

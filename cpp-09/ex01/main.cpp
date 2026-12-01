@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:00:11 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/11/30 02:00:52 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:46:25 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,49 +20,24 @@ int err(std::string msg) {
 int main(int argc, char** argv) {
 	if (argc != 2 || !*argv[1])
 		return err("usage: ./RPN <expression>");
-	std::istringstream iss(argv[1]);
-	int acc;
-	iss	>> acc;
-	if (!iss)
-		return err("Invalid input");
-	if (acc < 0 || acc > 9)
-		return err("Values can only be 0-9");
-	t_operation op;
-	std::queue<t_operation> queue;
-	while (iss >> op.val) {
-		if (op.val > 9 || op.val < 0)
-			return err("Values can only be 0-9");
-		if (!(iss >> op.op)) {
-			return err("Lone value at the end of expression");
+	std::istringstream	iss(argv[1]);
+	RPN					rpn;
+	std::string			next;
+	while (iss >> next) {
+		if (next.size() != 1)
+			return err("Invalid input (multiple characters without whitespace)");
+		if (next[0] >= '0' && next[0] <= '9')
+			rpn.push(next[0] - '0');
+		else {
+			try {
+				rpn.perform(next[0]);
+			} catch (const std::exception& e) {
+				return err(e.what());
+			}
 		}
-		queue.push(op);
 	}
-	if (!iss.eof()) {
-		return err("Invalid RPN expression");
-	}
-	while (!queue.empty()) {
-		t_operation op = queue.front();
-		switch (op.op) {
-			case '+':
-				acc += op.val;
-				break;
-			case '-':
-				acc -= op.val;
-				break;
-			case '*':
-				acc *= op.val;
-				break;
-			case '/':
-				if (op.val == 0)
-					return err("Division by zero");
-				acc /= op.val;
-				break;
-			default:
-				return err("Invalid operator");
-		}
-		queue.pop();
-	}
-	std::cout << acc << '\n';
-	
+	if (rpn.size() != 1)
+		return err("Too many operands (not enough operators)");	
+	std::cout << GRN << "Result: " << rpn.top() << RST << "\n";
 	return 0;
 }
