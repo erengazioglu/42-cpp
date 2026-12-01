@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:00:11 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/01 15:46:25 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:51:38 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,9 @@ int main(int argc, char** argv) {
 			}
 		}
 	}
-	if (rpn.size() != 1)
+	if (rpn.size() == 0)
+		return err("Invalid/empty input");
+	if (rpn.size() > 1)
 		return err("Too many operands (not enough operators)");	
 	std::cout << GRN << "Result: " << rpn.top() << RST << "\n";
 	return 0;
