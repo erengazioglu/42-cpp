@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:26 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/03 01:05:15 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:05:29 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,6 @@ std::vector<t_item> PmergeMe::_fordJohnson(const std::vector<t_item>& input) {
 		leftover = input.back();
 	std::vector<t_pair> pairs;
 	std::vector<t_item> winners;
-	// int i = 0;
 	for (t_vit it = input.begin(); it + 1 < input.end(); it += 2) {
 		t_pair p;
 		if (it->val > (it + 1)->val) {
@@ -102,20 +101,29 @@ std::vector<t_item> PmergeMe::_fordJohnson(const std::vector<t_item>& input) {
 		}
 		pairs.push_back(p);
 	}
-	for (std::vector<t_pair>::const_iterator it = pairs.begin(); it < pairs.end(); it++) {
+	int i = 0;
+	for (std::vector<t_pair>::iterator it = pairs.begin(); it < pairs.end(); it++) {
 		std::cout << *it << '\n';
 		winners.push_back(it->winner);
+		winners.back().idx = i++;
 	}
 	if (leftover.val != -1)
 		std::cout << YEL << "leftover: " << leftover << '\n' << RST;
 	else
 		std::cout << YEL << "no leftover\n" << RST;
-		
 	std::cout << '\n';
-	
 	std::vector<t_item> sorted = _fordJohnson(winners);
-	return input;
-		// std::vector<t_item> result;
+	
+	std::vector<t_item> result;
+	std::cout << "lowest winner: " << sorted[0] << '\n';
+	result.push_back(pairs[sorted[0].idx].loser);
+	std::cout << "inserted " << pairs[sorted[0].idx].loser << '\n';
+	result.insert(result.end(), sorted.begin(), sorted.end());
+	std::cout << "main chain: " << result << '\n';
+
+
+	std::cout << "---\n";
+	return result;
 	
 }
 

@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/03 00:35:48 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:54:34 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,3 +67,10 @@ class PmergeMe {
 
 std::ostream& operator<<(std::ostream&, const t_item&);
 std::ostream& operator<<(std::ostream&, const t_pair&);
+
+template <typename T>
+std::ostream& operator<<(std::ostream& os, std::vector<T> src) {
+	for (typename std::vector<T>::const_iterator it = src.begin(); it < src.end(); it++)
+		os << *it << ' ';
+	return os;
+};
