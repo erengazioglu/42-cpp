@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:26 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/03 15:05:29 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:02:01 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,10 @@ PmergeMe::PmergeMe(int argc, char** argv) {
 	for (int i = 1; i < argc; i++)
 		oss << argv[i] << ' ';
 	_raw = oss.str();
+	// std::cout << _jacobsthal(0) << '\n';
+	// std::cout << _jacobsthal(1) << '\n';
+	std::cout << _jacobsthal(7) << '\n';
+	std::cout << _jacobsthal(4) << '\n';
 }
 
 PmergeMe::PmergeMe(const PmergeMe& src) : _raw(src._raw) {}
@@ -120,11 +124,20 @@ std::vector<t_item> PmergeMe::_fordJohnson(const std::vector<t_item>& input) {
 	std::cout << "inserted " << pairs[sorted[0].idx].loser << '\n';
 	result.insert(result.end(), sorted.begin(), sorted.end());
 	std::cout << "main chain: " << result << '\n';
-
+	// for (int i = 3; i < pairs.size(); i = _jacobsthal(i))
 
 	std::cout << "---\n";
 	return result;
 	
+}
+
+int PmergeMe::_jacobsthal(size_t n) {
+	static std::vector<int> cache(2);
+	cache[1] = 1;
+	// std::cout << cache.size();
+	if (n >= cache.size())
+		cache.push_back(_jacobsthal(n - 2) * 2 + _jacobsthal(n - 1));
+	return (cache[n]);
 }
 
 std::ostream& operator<<(std::ostream& os, const t_item& item) {

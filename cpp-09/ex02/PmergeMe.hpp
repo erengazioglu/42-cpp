@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/03 14:54:34 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:54:26 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ class PmergeMe {
 		std::string			_raw;		// make private later
 		std::vector<s_item>	_fordJohnson(const std::vector<s_item>& input);
 		std::list<s_item>	_fordJohnson(const std::list<s_item>& input);
+		static int	_jacobsthal(size_t);
 };
 
 std::ostream& operator<<(std::ostream&, const t_item&);
