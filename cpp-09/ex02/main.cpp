@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:00:41 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/01 17:50:17 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/03 00:54:12 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int main(int argc, char** argv) {
 	// std::cout << pmm._raw << '\n';
 	try {
 		pmm.sortVector();
-		pmm.sortDeque();
+		// pmm.sortList();
 	} catch (const std::exception& e) {
 		return err(e.what());
 	}

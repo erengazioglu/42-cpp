@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/01 17:47:58 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/03 00:35:48 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,23 @@
 // change the container type
 #include <vector>
 #include <deque>
+#include <list>
 #include <sstream>
 #include <iostream>
 #include <exception>
+
+typedef struct s_item {
+	int	idx;
+	int	val;
+}	t_item;
+
+typedef struct s_pair {
+	t_item winner;
+	t_item loser;
+}	t_pair;
+
+typedef std::list<t_item>::const_iterator t_lit;
+typedef std::vector<t_item>::const_iterator t_vit;
 
 class PmergeMe {
 	public:
@@ -35,7 +49,7 @@ class PmergeMe {
 		~PmergeMe();
 		PmergeMe& operator=(const PmergeMe&);
 		void sortVector();
-		void sortDeque();
+		void sortList();
 		class BadIntegerException : public std::exception {
 			const char* what() const throw();
 		};
@@ -45,8 +59,11 @@ class PmergeMe {
 		class EmptyInputException : public std::exception {
 			const char* what() const throw();
 		};
-		std::string			_raw;		// make private later
 	private:
-		std::vector<int>	_vector;	// remove later
-		std::deque<int>		_deque;		// remove later
+		std::string			_raw;		// make private later
+		std::vector<s_item>	_fordJohnson(const std::vector<s_item>& input);
+		std::list<s_item>	_fordJohnson(const std::list<s_item>& input);
 };
+
+std::ostream& operator<<(std::ostream&, const t_item&);
+std::ostream& operator<<(std::ostream&, const t_pair&);
