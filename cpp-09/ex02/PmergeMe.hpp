@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/03 15:54:26 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:59:43 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,11 @@ typedef struct s_pair {
 	t_item loser;
 }	t_pair;
 
+typedef struct s_item2 {
+	std::vector<int>	idx;
+	int 				value;
+} t_item2;
+
 typedef std::list<t_item>::const_iterator t_lit;
 typedef std::vector<t_item>::const_iterator t_vit;
 
@@ -61,9 +66,9 @@ class PmergeMe {
 		};
 	private:
 		std::string			_raw;		// make private later
-		std::vector<s_item>	_fordJohnson(const std::vector<s_item>& input);
-		std::list<s_item>	_fordJohnson(const std::list<s_item>& input);
-		static int	_jacobsthal(size_t);
+		std::vector<t_item2>	_fordJohnson(std::vector<t_item2>& input);
+		std::list<t_item2>	_fordJohnson(std::list<t_item2>& input);
+		static unsigned int	_jacobsthal(size_t);
 };
 
 std::ostream& operator<<(std::ostream&, const t_item&);
