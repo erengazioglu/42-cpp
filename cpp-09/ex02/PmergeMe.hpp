@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/03 23:59:43 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:06:37 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,23 +28,11 @@
 #include <iostream>
 #include <exception>
 
-typedef struct s_item {
-	int	idx;
-	int	val;
-}	t_item;
 
-typedef struct s_pair {
-	t_item winner;
-	t_item loser;
-}	t_pair;
-
-typedef struct s_item2 {
-	std::vector<int>	idx;
+typedef struct s_num {
 	int 				value;
-} t_item2;
-
-typedef std::list<t_item>::const_iterator t_lit;
-typedef std::vector<t_item>::const_iterator t_vit;
+	std::vector<int>	idx;
+}	t_num;
 
 class PmergeMe {
 	public:
@@ -66,17 +54,16 @@ class PmergeMe {
 		};
 	private:
 		std::string			_raw;		// make private later
-		std::vector<t_item2>	_fordJohnson(std::vector<t_item2>& input);
-		std::list<t_item2>	_fordJohnson(std::list<t_item2>& input);
+		std::vector<t_num*>	_fordJohnson(std::vector<t_num*>& input);
+		std::list<t_num*>	_fordJohnson(std::list<t_num*>& input);
 		static unsigned int	_jacobsthal(size_t);
 };
 
-std::ostream& operator<<(std::ostream&, const t_item&);
-std::ostream& operator<<(std::ostream&, const t_pair&);
+std::ostream& operator<<(std::ostream&, const t_num&);
 
 template <typename T>
 std::ostream& operator<<(std::ostream& os, std::vector<T> src) {
 	for (typename std::vector<T>::const_iterator it = src.begin(); it < src.end(); it++)
-		os << *it << ' ';
+		os << **it << ' ';
 	return os;
 };
