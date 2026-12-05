@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:26 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/05 18:25:26 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:35:54 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,6 @@ const char* PmergeMe::EmptyInputException::what() const throw() {
 }
 
 void	PmergeMe::sortVector() {
-
 	// start timing here
 	std::istringstream iss(_raw);
 	std::vector<t_num> input;
@@ -56,7 +55,6 @@ void	PmergeMe::sortVector() {
 	if (!iss.eof()) throw BadInputException();
 	if (input.empty()) throw EmptyInputException();
 	
-	// prepare the input for _fordJohnson
 	t_vect unsorted;
 	for (
 		std::vector<t_num>::iterator it = input.begin();
@@ -91,15 +89,13 @@ t_vect PmergeMe::_fordJohnson(t_vect& input) {
 	winners = _fordJohnson(winners);
 	
 	t_vect chain;
-	chain.push_back(
-		input[winners[0]->idx.back() ^ 1] // add loser 0
-	);
+	chain.push_back(input[winners[0]->idx.back() ^ 1]);
 	winners[0]->idx.pop_back();
 	chain.insert(chain.end(), winners.begin(), winners.end());
 	
 	t_vect losers;
 	for (t_vect_iter it = winners.begin() + 1; it < winners.end(); ++it) {
-		losers.push_back(input[(*it)->idx.back() ^ 1]); // retrieve each winner's loser from input
+		losers.push_back(input[(*it)->idx.back() ^ 1]);
 		(*it)->idx.pop_back();
 	}
 	if (input.size() % 2)
@@ -119,8 +115,7 @@ t_vect PmergeMe::_fordJohnson(t_vect& input) {
 				}
 				else {
 					chain.insert(std::upper_bound(
-						chain.begin(), chain.end(),
-						loser, less_by_value
+						chain.begin(), chain.end(), loser, less_by_value
 					), loser);
 				}
 			}
