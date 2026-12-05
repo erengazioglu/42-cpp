@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:16 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/05 14:35:49 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:28:19 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,16 @@
 #include <exception>
 #include <algorithm>
 
-
 typedef struct s_num {
 	int 				value;
 	std::vector<int>	idx;
 }	t_num;
+
+typedef std::vector<t_num*>	t_vect;
+typedef	std::list<t_num*>	t_list;
+
+typedef std::vector<t_num*>::iterator	t_vect_iter;
+typedef	std::list<t_num*>::iterator		t_list_iter;
 
 class PmergeMe {
 	public:
@@ -55,16 +60,20 @@ class PmergeMe {
 		};
 	private:
 		std::string			_raw;		// make private later
-		std::vector<t_num*>	_fordJohnson(std::vector<t_num*>& input);
-		std::list<t_num*>	_fordJohnson(std::list<t_num*>& input);
+		t_vect	_fordJohnson(t_vect& input);
+		t_list	_fordJohnson(t_list& input);
 		static unsigned int	_jacobsthal(size_t);
+		void				_jacobsthal_merge(t_vect& losers, t_vect& winners, t_vect& chain);
 };
 
 std::ostream& operator<<(std::ostream&, const t_num&);
+bool operator<(t_num, t_num);
+bool operator>=(t_num, t_num);
+bool less_by_value(t_num* a, t_num* b);
 
 template <typename T>
 std::ostream& operator<<(std::ostream& os, std::vector<T> src) {
 	for (typename std::vector<T>::const_iterator it = src.begin(); it < src.end(); it++)
-		os << **it << ' ';
+		os << *it << ' ';
 	return os;
 };

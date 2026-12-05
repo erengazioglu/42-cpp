@@ -6,13 +6,11 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:26 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/05 14:54:12 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:25:26 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
-
-
 
 PmergeMe::PmergeMe() {}
 
@@ -58,8 +56,8 @@ void	PmergeMe::sortVector() {
 	if (!iss.eof()) throw BadInputException();
 	if (input.empty()) throw EmptyInputException();
 	
-	// prepare the input for _fordJohnson;
-	std::vector<t_num*> unsorted;
+	// prepare the input for _fordJohnson
+	t_vect unsorted;
 	for (
 		std::vector<t_num>::iterator it = input.begin();
 		it != input.end();
@@ -68,7 +66,66 @@ void	PmergeMe::sortVector() {
 
 	unsorted = _fordJohnson(unsorted);
 	// finish timing here
-	std::cout << "sorted array: " << unsorted << '\n';
+	std::vector<int> sorted;
+	for (t_vect_iter it = unsorted.begin(); it != unsorted.end(); it++)
+		sorted.push_back((*it)->value);
+	std::cout << "sorted array: " << sorted << '\n';
+}
+
+t_vect PmergeMe::_fordJohnson(t_vect& input) {
+	if (input.size() == 1)
+		return input;
+	t_vect winners;
+	int i = 0;
+	for (t_vect_iter it = input.begin(); it + 1 < input.end(); it += 2) {
+		if (**it >= **(it + 1)) {
+			(*it)->idx.push_back(i);
+			winners.push_back(*it);
+		}
+		else {
+			(*(it + 1))->idx.push_back(i + 1);
+			winners.push_back(*(it + 1)); 
+		}
+		i += 2;
+	}
+	winners = _fordJohnson(winners);
+	
+	t_vect chain;
+	chain.push_back(
+		input[winners[0]->idx.back() ^ 1] // add loser 0
+	);
+	winners[0]->idx.pop_back();
+	chain.insert(chain.end(), winners.begin(), winners.end());
+	
+	t_vect losers;
+	for (t_vect_iter it = winners.begin() + 1; it < winners.end(); ++it) {
+		losers.push_back(input[(*it)->idx.back() ^ 1]); // retrieve each winner's loser from input
+		(*it)->idx.pop_back();
+	}
+	if (input.size() % 2)
+		losers.push_back(input.back());
+
+	for (size_t i = 3; _jacobsthal(i - 1) < losers.size() + 2; i++) {
+		for (size_t j = _jacobsthal(i); j > _jacobsthal(i - 1); j--)
+			if (j < losers.size() + 2) {
+				t_num* loser = losers[j - 2];
+				if (j - 1 < winners.size()) {
+					t_num* winner = winners[j - 1];
+					chain.insert(std::upper_bound(
+						chain.begin(),
+						std::find(chain.begin(), chain.end(), winner),
+						loser, less_by_value
+					), loser);
+				}
+				else {
+					chain.insert(std::upper_bound(
+						chain.begin(), chain.end(),
+						loser, less_by_value
+					), loser);
+				}
+			}
+	}
+	return chain;
 }
 
 void	PmergeMe::sortList() {
@@ -86,89 +143,22 @@ void	PmergeMe::sortList() {
 	std::cout << "\n\n";
 }
 
-std::vector<t_num*> PmergeMe::_fordJohnson(std::vector<t_num*>& input) {
-	if (input.size() == 1)
-		return input;
-	std::vector<t_num*> winners;
-	int i = 0;
-	for (
-		std::vector<t_num*>::iterator it = input.begin();
-		it + 1 < input.end();
-		it += 2
-	) {
-		if ((*it)->value >= ((*(it + 1))->value)) {
-			(*it)->idx.push_back(i);
-			winners.push_back(*it);
-		}
-		else {
-			(*(it + 1))->idx.push_back(i + 1);
-			winners.push_back(*(it + 1)); 
-		}
-		i += 2;
-	}
-	std::cout << winners << '\n';
-	winners = _fordJohnson(winners);
-	std::vector<t_num*> chain;
-	chain.push_back(
-		input[winners[0]->idx.back() ^ 1] // add loser 0
-	);
-	winners[0]->idx.pop_back();
-	chain.insert(chain.end(), winners.begin(), winners.end());
-	
-	std::vector<t_num*> losers;
-	for (
-		std::vector<t_num*>::iterator it = winners.begin() + 1;
-		it < winners.end();
-		++it
-	) {
-		losers.push_back(input[(*it)->idx.back() ^ 1]); // retrieve each winner's loser from input
-		(*it)->idx.pop_back();
-	}
-	if (input.size() % 2)
-		losers.push_back(input.back());
-
-	std::cout << GRN << winners << RST << '\n';
-	for (size_t i = 3; _jacobsthal(i - 1) < losers.size() + 2; i++) {
-		for (size_t j = _jacobsthal(i); j > _jacobsthal(i - 1); j--)
-			if (j < losers.size() + 2) {
-				std::cout << YEL 
-					<< "b" << j 
-					<< " = " << losers[j - 2]->value
-					<< RST << ", ";
-				if (j - 1 < winners.size()) {
-					std::cout << CYN << "a" << j << " = " << winners[j - 1]->value << RST << ' ';
-					std::cout << "insert before " << (*std::upper_bound(
-						chain.begin(),
-						std::find(chain.begin(), chain.end(), winners[j - 1]),
-						losers[j - 2]
-					))->value << '\n';
-				}
-				else {
-					std::cout << CYN << "(leftover)" << RST << ' ';
-					if (std::upper_bound(chain.begin(), chain.end(), losers[j - 2]) == chain.end())
-						std::cout << "insert at the end\n";
-					else
-						std::cout << "insert before " << (*std::upper_bound(
-							chain.begin(),
-							chain.end(),
-							losers[j - 2]
-						))->value << '\n';
-				}
-			}
-	}
-	
-	// TODO: binary-insert pend into chain in Jacobsthal order.
-	// Appended unsorted for now so every element survives the recursion.
-	chain.insert(chain.end(), losers.begin(), losers.end());
-	return chain;
-}
-
 unsigned int PmergeMe::_jacobsthal(size_t n) {
 	static std::vector<unsigned int> cache(2);
 	cache[1] = 1;
 	if (n >= cache.size())
 		cache.push_back(_jacobsthal(n - 2) * 2 + _jacobsthal(n - 1));
 	return (cache[n]);
+}
+
+bool operator<(t_num a, t_num b) {
+	return a.value < b.value;
+}
+bool operator>=(t_num a, t_num b) {
+	return a.value >= b.value;
+}
+bool less_by_value(t_num* a, t_num* b) {
+	return *a < *b;
 }
 
 std::ostream& operator<<(std::ostream& os, const t_num& item) {
