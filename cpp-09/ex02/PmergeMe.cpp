@@ -6,11 +6,13 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:26 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/05 18:35:54 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:26:48 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
+
+static int comparisons = 0;
 
 PmergeMe::PmergeMe() {}
 
@@ -68,6 +70,7 @@ void	PmergeMe::sortVector() {
 	for (t_vect_iter it = unsorted.begin(); it != unsorted.end(); it++)
 		sorted.push_back((*it)->value);
 	std::cout << "sorted array: " << sorted << '\n';
+	std::cout << "comparisons: " << comparisons << '\n';
 }
 
 t_vect PmergeMe::_fordJohnson(t_vect& input) {
@@ -84,6 +87,7 @@ t_vect PmergeMe::_fordJohnson(t_vect& input) {
 			(*(it + 1))->idx.push_back(i + 1);
 			winners.push_back(*(it + 1)); 
 		}
+		++comparisons;
 		i += 2;
 	}
 	winners = _fordJohnson(winners);
@@ -153,6 +157,7 @@ bool operator>=(t_num a, t_num b) {
 	return a.value >= b.value;
 }
 bool less_by_value(t_num* a, t_num* b) {
+	++comparisons;
 	return *a < *b;
 }
 
