@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:59:26 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/05 14:05:46 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/05 14:54:12 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,22 +127,34 @@ std::vector<t_num*> PmergeMe::_fordJohnson(std::vector<t_num*>& input) {
 	if (input.size() % 2)
 		losers.push_back(input.back());
 
-	std::cout << "losers size: " << losers.size() << '\n';
-	for (
-		size_t i = 3; // 0 1 1 [3]
-		_jacobsthal(i - 1) < losers.size() + 2; // 0 1 (1) 3
-		i++
-	) {
-		for (
-			size_t j = _jacobsthal(i);
-			j > _jacobsthal(i - 1);
-			j--
-		)
-			if (j < losers.size() + 2)
+	std::cout << GRN << winners << RST << '\n';
+	for (size_t i = 3; _jacobsthal(i - 1) < losers.size() + 2; i++) {
+		for (size_t j = _jacobsthal(i); j > _jacobsthal(i - 1); j--)
+			if (j < losers.size() + 2) {
 				std::cout << YEL 
-					<< "retrieve b" << j 
+					<< "b" << j 
 					<< " = " << losers[j - 2]->value
-					<< RST << '\n';
+					<< RST << ", ";
+				if (j - 1 < winners.size()) {
+					std::cout << CYN << "a" << j << " = " << winners[j - 1]->value << RST << ' ';
+					std::cout << "insert before " << (*std::upper_bound(
+						chain.begin(),
+						std::find(chain.begin(), chain.end(), winners[j - 1]),
+						losers[j - 2]
+					))->value << '\n';
+				}
+				else {
+					std::cout << CYN << "(leftover)" << RST << ' ';
+					if (std::upper_bound(chain.begin(), chain.end(), losers[j - 2]) == chain.end())
+						std::cout << "insert at the end\n";
+					else
+						std::cout << "insert before " << (*std::upper_bound(
+							chain.begin(),
+							chain.end(),
+							losers[j - 2]
+						))->value << '\n';
+				}
+			}
 	}
 	
 	// TODO: binary-insert pend into chain in Jacobsthal order.
