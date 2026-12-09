@@ -2,6 +2,7 @@
 *.out
 *.csv
 *.txt
+*.dSYM
 
 # EXECUTABLES
 ex00/btc
